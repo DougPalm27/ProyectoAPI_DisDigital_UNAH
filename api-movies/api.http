@@ -1,45 +1,55 @@
-### consultar todas las peliculas
-GET http://localhost:3000/movies
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3N1ZXIiOiJtaWRvbWluaW8uY29tIiwidXNlcm5hbWUiOiJwcm9mZXNvciIsImlhdCI6MTc3NDQ4MTkwOCwiZXhwIjoxNzc0NTE3OTA4fQ.uN1a36LaS4FBwagXNugK71872_UfH7nPWfPJwss1jU0
+@baseUrl = http://localhost:4321
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3N1ZXIiOiJtaWRvbWluaW8uY29tIiwidXNlcm5hbWUiOiJwcm9mZXNvciIsInJvbCI6ImFkbWluIiwiaWF0IjoxNzc1ODczNjA4LCJleHAiOjE3NzU5MDk2MDh9.ZpunhGgjarJsZ1pbfZIA3qkl1NPKNQOjhMlXyYwKcn4
 
-### consultar una pelicula por id
-GET http://localhost:3000/movies/2
-Authorization: Bearer 23n4kdm2uh234238
-
-### crear
-POST http://localhost:3000/movies
-Content-Type:   application/json
+### login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
 
 {
-    "title": "The Matrix Recargado",
-    "director": [2,3],
-    "posterUrl": "https://m.media-amazon.com/images/I/51EG732BV3L.jpg",
-    "genre": [
-        1,2
-    ]
+  "username": "profesor",
+  "password": "hash_falso_123"
 }
 
-### eliminar
-DELETE http://localhost:3000/movies/1234
 
-### actualizar
-PUT http://localhost:3000/movies/1234
-Content-Type:   application/json
+### GET todas las peliculas
+GET {{baseUrl}}/movies
+Authorization: Bearer {{token}}
+
+
+### GET pelicula por id
+GET {{baseUrl}}/movies/1
+Authorization: Bearer {{token}}
+
+
+### CREATE pelicula
+POST {{baseUrl}}/movies
+Authorization: Bearer {{token}}
+Content-Type: application/json
 
 {
-    "title": "The Matrix Reloaded",
-    "director": [4,6]
+  "title": "Ralph el demoledor 2",
+  "release_year": 2018,
+  "synopsis": "en un mundo de videojuegos, Ralph y Vanellope se enfrentan a nuevos desafíos cuando un nuevo juego llega al arcade.",
+  "poster_url": "http://ralph2.com/poster.jpg",
+  "directors": [3],
+  "genres": [2]
 }
 
-### eliminar un recurso
-DELETE http://localhost:3000/movies/1234
-
-
-### login de usuario 
-POST http://localhost:3000/auth/login
-Content-Type:   application/json
+### UPDATE pelicula
+PUT {{baseUrl}}/movies/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
 
 {
-    "username": "profesor",
-    "password": "abc123"
+  "title": "Inception Actualizada",
+  "synopsis": "Actualizadoooooo",
+  "release_year": 2015,
+  "poster_url": "https://test.com",
+  "directors": [2],
+  "genres": [1]
 }
+
+
+###  DELETE pelicula
+DELETE {{baseUrl}}/movies/1
+Authorization: Bearer {{token}}

@@ -1,18 +1,23 @@
 import * as z from 'zod'
 
-
 const movieSchema = z.object({
-    "title": z.string('El titulo debe ser un string').min(2).max(100, 'no debe superar los 100 caracteres'),
-    "director": z.array(z.int().positive(), "naaaa").min(1),
-    "posterUrl": z.url().nullable(),
-    "genre": z.array(z.int('el valor debe ser numerico').positive(), 'Los generos deben ser un arreglo de enteros').min(1).nullable(),
-}).strict()
+  title: z.string().min(2),
+
+  release_year: z.number().int().nullable().optional(),
+
+  synopsis: z.string().optional().nullable(),
+
+  poster_url: z.string().url().optional().nullable(),
+
+  directors: z.array(z.number().int().positive()).min(1),
+
+  genres: z.array(z.number().int().positive()).min(1)
+})
 
 export const validateMovieSchema = (movie) => {
-    return movieSchema.safeParse(movie)
+  return movieSchema.safeParse(movie)
 }
 
 export const validatePartialMovieSchema = (movie) => {
-
-    return movieSchema.partial().safeParse(movie)
+  return movieSchema.partial().safeParse(movie)
 }

@@ -1,11 +1,10 @@
 // import { createserver } from 'node:http'
+import dotenv from 'dotenv'
 import express from 'express'
 import moviesRouter from './src/routes/movies.routes.js'
 import { isAuth } from './src/middlewares/isAuth.js'
-import dotenv from 'dotenv'
 import { loadEnvFile } from 'node:process'
 import authsRoutes from './src/routes/auth.routes.js'
-import { hasPermission } from './src/middlewares/hasPermission.js'
 
 // dotenv.config() // carga las variables de entorno (.env)
 loadEnvFile()
@@ -28,7 +27,7 @@ app.get('/', (req, res) => {
 })
 
 //aqui, se define el punto de entrada (endpoint) "/movies"
-app.use('/movies', [isAuth, hasPermission], moviesRouter)
+app.use('/movies', isAuth, moviesRouter)
 app.use('/auth', authsRoutes)
 
 app.listen(PORT, () => {
