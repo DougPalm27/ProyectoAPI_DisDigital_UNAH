@@ -66,8 +66,9 @@ export default class Movie {
 
       const { title, release_year, synopsis, poster_url, directors, genres } =
         data;
+        
 
-      // 🔍 1. VALIDAR SI YA EXISTE
+      //  1. VALIDAR SI YA EXISTE
       const [existing] = await conn.query(
         `SELECT id FROM movies WHERE title = ?`,
         [title],
@@ -77,7 +78,7 @@ export default class Movie {
         throw new Error("La película ya existe");
       }
 
-      // 🟢 2. INSERTAR MOVIE
+      //  2. INSERTAR MOVIE
       const [movieResult] = await conn.query(
         `INSERT INTO movies (title, release_year, synopsis, poster_url)
              VALUES (?, ?, ?, ?)`,
@@ -86,7 +87,7 @@ export default class Movie {
 
       const movieId = movieResult.insertId;
 
-      // 🟢 3. INSERTAR DIRECTORES
+      //  3. INSERTAR DIRECTORES
       for (const directorId of directors) {
         await conn.query(
           `INSERT INTO movie_directors (movie_id, director_id)
@@ -95,7 +96,7 @@ export default class Movie {
         );
       }
 
-      // 🟢 4. INSERTAR GÉNEROS
+      //  4. INSERTAR GÉNEROS
       for (const genreId of genres) {
         await conn.query(
           `INSERT INTO movie_genres (movie_id, genre_id)
