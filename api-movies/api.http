@@ -17,7 +17,7 @@ Authorization: Bearer {{token}}
 
 
 ### GET pelicula por id
-GET {{baseUrl}}/movies/1
+GET {{baseUrl}}/movies/13
 Authorization: Bearer {{token}}
 
 
@@ -36,14 +36,14 @@ Content-Type: application/json
 }
 
 ### UPDATE pelicula
-PUT {{baseUrl}}/movies/1
+PUT {{baseUrl}}/movies/13
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "title": "Inception Actualizada",
-  "synopsis": "Actualizadoooooo",
-  "release_year": 2015,
+  "title": "Raplph el demoledor 2 +1",
+  "synopsis": "Actualizadoooooo 2026",
+  "release_year": 2020,
   "poster_url": "https://test.com",
   "directors": [2],
   "genres": [1]
@@ -52,4 +52,31 @@ Content-Type: application/json
 
 ###  DELETE pelicula
 DELETE {{baseUrl}}/movies/1
+Authorization: Bearer {{token}}
+
+
+### GET
+GET {{baseUrl}}/genres
+Authorization: Bearer {{token}}
+
+### CREATE
+POST {{baseUrl}}/genres
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Suspenso"
+}
+
+### UPDATE
+PUT {{baseUrl}}/genres/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Acción"
+}
+
+### DELETE
+DELETE {{baseUrl}}/genres/1
 Authorization: Bearer {{token}}
