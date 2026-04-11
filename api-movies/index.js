@@ -6,6 +6,8 @@ import { isAuth } from './src/middlewares/isAuth.js'
 import { loadEnvFile } from 'node:process'
 import authsRoutes from './src/routes/auth.routes.js'
 import genresRouter from './src/routes/genre.routes.js'
+import directorsRouter from './src/routes/director.routes.js'
+
 
 // dotenv.config() // carga las variables de entorno (.env)
 loadEnvFile()
@@ -31,6 +33,8 @@ app.get('/', (req, res) => {
 app.use('/movies', isAuth, moviesRouter)
 app.use('/auth', authsRoutes)
 app.use('/genres', isAuth, genresRouter)
+app.use('/directors', isAuth, directorsRouter)
+
 
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`)

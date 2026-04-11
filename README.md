@@ -1,11 +1,4 @@
-# ProyectoAPI_DisDigital_UNAH
 
-Proyecto final diseño digital
-
-# Estudiante:
-
+# Proyecto final diseño digital
 Douglas Palma
-
-# Cuenta:
-
 20182030092

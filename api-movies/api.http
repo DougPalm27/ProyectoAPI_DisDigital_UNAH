@@ -69,14 +69,41 @@ Content-Type: application/json
 }
 
 ### UPDATE
-PUT {{baseUrl}}/genres/1
+PUT {{baseUrl}}/genres/2
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "name": "Acción"
+  "name": "Ciencia ficcion"
 }
 
 ### DELETE
-DELETE {{baseUrl}}/genres/1
+DELETE {{baseUrl}}/genres/5
+Authorization: Bearer {{token}}
+
+
+### GET
+GET {{baseUrl}}/directors
+Authorization: Bearer {{token}}
+
+### CREATE
+POST {{baseUrl}}/directors
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "full_name": "Sthepen king"
+}
+
+### UPDATE
+PUT {{baseUrl}}/directors/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "full_name": "Nolan Updated"
+}
+
+### DELETE
+DELETE {{baseUrl}}/directors/1
 Authorization: Bearer {{token}}
