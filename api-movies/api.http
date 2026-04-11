@@ -65,16 +65,16 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "name": "Suspenso"
+  "name": "Juvenil"
 }
 
 ### UPDATE
-PUT {{baseUrl}}/genres/2
+PUT {{baseUrl}}/genres/6
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "name": "Ciencia ficcion"
+  "name": "Terror"
 }
 
 ### DELETE
@@ -92,18 +92,18 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "full_name": "Sthepen king"
+  "full_name": "Michael Bay"
 }
 
 ### UPDATE
-PUT {{baseUrl}}/directors/1
+PUT {{baseUrl}}/directors/6
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "full_name": "Nolan Updated"
+  "full_name": "Douglas Liman"
 }
 
 ### DELETE
-DELETE {{baseUrl}}/directors/1
+DELETE {{baseUrl}}/directors/6
 Authorization: Bearer {{token}}

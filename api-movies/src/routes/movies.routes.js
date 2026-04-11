@@ -12,4 +12,4 @@ moviesRouter.post('/', create)
 moviesRouter.put('/:id', update)
 moviesRouter.delete('/:id', deleteMovie)
 
-export default moviesRouter
+export default moviesRouteri
